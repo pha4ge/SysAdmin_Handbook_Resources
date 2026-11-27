@@ -1,4 +1,3 @@
-
 ---
 # ==============================================================================
 # Sensitive Credentials - Encrypt this file using Ansible Vault
@@ -9,4 +8,3 @@ vault_secret_key: "MySuperUnsafeSecretWhichIsVeryLongActuallyItMustBeSixtyFourCh
 # Default Administrator Account
 vault_admin_username: "admin"
 vault_admin_password: "MySuperUnsafePassword"
-
