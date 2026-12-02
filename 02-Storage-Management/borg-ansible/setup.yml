@@ -1,0 +1,22 @@
+---
+- name: Prepare a disposable local Borg repository
+  hosts: lab
+  gather_facts: false
+  vars_files:
+    - secrets.yml
+  tasks:
+    - name: Create private lab directories
+      ansible.builtin.file:
+        path: "{{ lab_dir }}/{{ item }}"
+        state: directory
+        mode: '0700'
+      loop:
+        - source
+        - repository
+    - name: Initialise the repository once
+      ansible.builtin.command:
+        argv: [borg, init, '--encryption=repokey', "{{ lab_dir }}/repository"]
+        creates: "{{ lab_dir }}/repository/config"
+      environment:
+        BORG_PASSPHRASE: "{{ borg_passphrase }}"
+      no_log: true

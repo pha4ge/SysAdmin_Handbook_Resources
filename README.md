@@ -1,13 +1,8 @@
-# Dummy Web App for SysAdmin Handbook Module 'System Provisioning, Session 2'
-> [!WARNING]
-> This is AI generated code, which was not reviewed thoroughly, thus it should *never* used in production for anything. Make sure the target host is **not** exposed to the public internet, at least not ports other than 22. This repository is created for demonstration purpose only and should teach how to deploy and configure a web app with a SQL database as backend and using Ansible.
+# Systems Administration Handbook resources
 
-Please read Session 2: Web App Deployment of the System Provisioning module before using this.
+Public exercise files, organised by handbook module.
 
-## Future improvements:
-- [ ] Clean up variables in Ansible
-- [ ] Create a role from the playbook
-- [ ] Clean up the code
-- [ ] Remove unnecessary comments
-- [ ] Run database in Docker
-- [ ] Clean up variables in Ansible
+- **02 — Storage Management:** [RAID simulator source](02-Storage-Management/raid-lab/) and [Borg + Ansible example](02-Storage-Management/borg-ansible/). Open the simulator online in [equal-drive mode](https://pha4ge.github.io/SysAdmin_Handbook_Resources/02-Storage-Management/raid-lab/) or [mixed-drive mode](https://pha4ge.github.io/SysAdmin_Handbook_Resources/02-Storage-Management/raid-lab/?mode=mixed). To use it offline, download the repo and open `02-Storage-Management/raid-lab/index.html` in a browser.
+- **04 — System Provisioning:** [Sample web app and Ansible playbooks](04-System-Provisioning/). Start in that directory for the app and its original README.
+
+Run the deployment and backup examples only on disposable training systems with synthetic data. Do not commit exercise credentials or records.

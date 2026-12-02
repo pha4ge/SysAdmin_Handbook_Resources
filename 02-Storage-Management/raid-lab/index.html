@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAID comparison lab · Storage Management</title>
+  <link rel="stylesheet" href="lab.css">
+  <script src="lab.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>RAID comparison lab</h1>
+    <p>Compare two layouts on the same set of drives. Mark drives as failed and see which array can still serve its data.</p>
+  </header>
+  <noscript><p>This lab needs JavaScript. The Beginner and Intermediate RAID lessons have static diagrams and worked examples.</p></noscript>
+  <div id="lab" hidden>
+    <section class="controls" aria-label="Drive configuration">
+      <div class="inputs">
+        <div>
+          <label for="count">Number of drives</label>
+          <div class="stepper">
+            <button type="button" id="fewer" aria-label="Decrease drive count">−</button>
+            <input id="count" type="number" min="1" max="7" step="1" value="4" required aria-describedby="input-message">
+            <button type="button" id="more" aria-label="Increase drive count">+</button>
+          </div>
+        </div>
+        <label id="equal-size">Capacity per drive (TB)
+          <input id="size" type="number" value="4" min="0.01" max="1000" step="0.01" required aria-describedby="input-message">
+        </label>
+        <label>Drive setup
+          <select id="drive-mode">
+            <option value="equal">Equal drives (Beginner)</option>
+            <option value="mixed">Mixed drives (Intermediate)</option>
+          </select>
+        </label>
+      </div>
+      <div id="mixed-drives" hidden>
+        <p>Choose a media type and preset size for each labelled bay, or enter a custom capacity.</p>
+        <table class="inventory">
+          <caption>Drive inventory</caption>
+          <thead><tr><th scope="col">Drive</th><th scope="col">Type</th><th scope="col">Preset</th><th scope="col">Size (TB)</th></tr></thead>
+          <tbody id="drive-editor"></tbody>
+        </table>
+        <div class="inventory-notes">
+          <div id="drive-accounting">
+            <p id="member-summary"></p>
+            <p class="hint">Outside the array by drive: <span id="unused-tails"></span>.</p>
+          </div>
+          <p class="hint">Each member contributes only the size of the smallest drive in this model. Media type changes the compatibility notes, not the calculation.</p>
+          <p id="media-warning" class="hint" role="status"></p>
+        </div>
+      </div>
+      <p id="input-message" role="status"></p>
+      <ul id="drive-bays" aria-label="Selected drive bays"></ul>
+      <fieldset>
+        <legend>Mark drives as failed</legend>
+        <div id="failures"></div>
+      </fieldset>
+      <button type="button" id="clear">Clear failures</button>
+      <p class="hint">Clearing a box resets the simulation. On real hardware, protection returns only after rebuild and verification.</p>
+    </section>
+    <p class="hint">Capacity bars show decimal TB before system reserves, filesystem metadata and formatting. System reserves are omitted from this neutral teaching model.</p>
+    <p class="capacity-legend">Capacity key: <span class="key-useful">Useful</span> <span class="key-protection">Protection</span> <span class="key-unused">Unused</span></p>
+    <div class="capacity-comparison">
+      <section aria-label="Layout A capacity">
+        <label>Layout A<select id="left"></select></label>
+        <div id="left-bar"></div>
+        <p class="result" id="left-result" role="status" aria-atomic="true"></p>
+      </section>
+      <section aria-label="Layout B capacity">
+        <label>Layout B<select id="right"></select></label>
+        <div id="right-bar"></div>
+        <p class="result" id="right-result" role="status" aria-atomic="true"></p>
+      </section>
+    </div>
+    <p class="legend"><b>Stripe key:</b> A, B… data · P1/Q1… parity · C1/C2… Hamming checks · × missing chunk. Repeated data letters are copies.</p>
+    <div class="comparison">
+      <section aria-labelledby="left-heading"><h2 id="left-heading">Layout A: stripe map</h2><div id="left-map"></div></section>
+      <section aria-labelledby="right-heading"><h2 id="right-heading">Layout B: stripe map</h2><div id="right-map"></div></section>
+    </div>
+    <details>
+      <summary>What this model leaves out</summary>
+      <p>Capacity is in decimal TB before formatting, metadata or spares. It stays the same when a drive fails; the status shows whether data is still readable. The model uses equal-sized member slices even when the drives differ. It does not model vendor-specific pooling or Linux MD RAID 0 strip zones, which can use extra space on larger drives. RAID 10 uses conventional two-drive mirror pairs, all cut to the same size. The model does not estimate performance, rebuild time or availability after host or controller loss. RAID is not a backup.</p>
+    </details>
+  </div>
+</main>
+</body>
+</html>

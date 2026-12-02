@@ -1,0 +1,26 @@
+---
+- name: Create a new disposable lab archive
+  hosts: lab
+  gather_facts: false
+  vars_files:
+    - secrets.yml
+  tasks:
+    - name: Require the existing repository configuration
+      ansible.builtin.stat:
+        path: "{{ lab_dir }}/repository/config"
+      register: repository_config
+    - name: Stop if the repository is missing
+      ansible.builtin.assert:
+        that: repository_config.stat.isreg | default(false)
+    - name: Create an archive
+      ansible.builtin.command:
+        argv:
+          - borg
+          - create
+          - '--stats'
+          - "{{ lab_dir }}/repository::lab-{{ lookup('pipe', 'date -u +%Y%m%dT%H%M%S%N') }}"
+          - source
+        chdir: "{{ lab_dir }}"
+      environment:
+        BORG_PASSPHRASE: "{{ borg_passphrase }}"
+      no_log: true
